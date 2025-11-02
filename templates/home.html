@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 text-center">
+  <h1 class="mb-3">Welcome to VoiceLink</h1>
+  <p class="lead">Report issues in your community and upvote items that matter.</p>
+  <div class="mt-3">
+    <a href="{% url 'complaint_list' %}" class="btn btn-primary">View Complaints</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'complaint_create' %}" class="btn btn-success">Submit a Complaint</a>
+    {% else %}
+      <a href="{% url 'signup' %}" class="btn btn-success">Create an Account</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

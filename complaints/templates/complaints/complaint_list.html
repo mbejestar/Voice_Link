@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="m-0">Complaints</h1>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary" href="{% url 'complaint_create' %}">New Complaint</a>
+  {% else %}
+    <a class="btn btn-outline-primary" href="{% url 'login' %}">Login to submit</a>
+  {% endif %}
+</div>
+<table class="table table-striped align-middle">
+  <thead><tr>
+    <th>Title</th><th>Category</th><th>Status</th><th>Ward</th><th>Upvotes</th><th></th>
+  </tr></thead>
+  <tbody>
+  {% for c in complaints %}
+    <tr>
+      <td>{{ c.title }}</td>
+      <td>{{ c.get_category_display }}</td>
+      <td>{{ c.get_status_display }}</td>
+      <td>{{ c.ward }}</td>
+      <td>{{ c.upvotes.count }}</td>
+      <td>
+        {% if user.is_authenticated %}
+        <form action="{% url 'complaint_upvote' c.pk %}" method="post">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-outline-secondary">Upvote</button>
+        </form>
+        {% else %}
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'login' %}">Login to upvote</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="text-center text-muted">No complaints yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
